@@ -1,6 +1,6 @@
 # Snowdrift ❄
 
-**Let it snow on your actual website.**
+**Let it snow on your website.**
 
 [Live demo](https://catchmikey.github.io/snowdrift/) · [Pick your effects and copy the code](https://webodew.com/snow)
 
