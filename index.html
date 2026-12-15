@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowdrift · Let it snow on your actual website</title>
+<meta name="claude:search" content="A demo landing page for Snowdrift, a drop-in holiday script for websites. Snow falls and piles up on the headlines, buttons and cards, and you can swipe or click it off. A swinging string of Christmas lights hangs across the top and the screen can frost over like a window. Dark winter-night hero with cream sections and a control dock.">
+<meta name="description" content="Snow that lands on your headings, piles up on your buttons and flies off when you swipe it. String lights and frost too. One script tag, works in Webflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F1EA;
+    --paper-2: #ECE5D8;
+    --ink: #161310;
+    --night: #0f1622;
+    --orange: #C8491A;
+    --grey-text: #6E6759;
+    --line: rgba(22,19,16,.12);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18px/1.55 'Geist', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, 100% - 48px); margin: 0 auto; }
+
+  /* ---------- nav */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15,22,34,.92);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    color: #fff;
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-family: 'Anton', sans-serif; font-size: 26px; letter-spacing: .02em; text-decoration: none; text-transform: uppercase; }
+  .logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 28px; align-items: center; font-size: 15px; }
+  .nav-links a { text-decoration: none; opacity: .8; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta { opacity: 1 !important; }
+
+  /* ---------- buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 26px; border-radius: 999px; border: 0;
+    font: 600 16px/1 'Geist', sans-serif; text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-orange { background: var(--orange); color: var(--paper); }
+  .btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
+  .btn-ink { background: var(--ink); color: var(--paper); }
+  .btn-small { padding: 11px 18px; font-size: 14px; }
+
+  /* ---------- hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(64,96,160,.35), transparent 60%),
+      radial-gradient(900px 500px at 0% 110%, rgba(200,73,26,.18), transparent 60%),
+      linear-gradient(180deg, #0f1622 0%, #131c2c 70%, #182235 100%);
+    color: #fff;
+    padding: 150px 0 170px;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-block; font: 500 13px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(255,255,255,.65); margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(56px, 9.5vw, 132px); line-height: .98; letter-spacing: .005em;
+    margin: 0 0 36px; max-width: 11ch;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero p.lede { font-size: 21px; max-width: 34em; color: rgba(255,255,255,.82); margin: 0 0 44px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .note {
+    font-family: 'Caveat', cursive; color: var(--orange); font-size: 30px; line-height: 1;
+    position: absolute; right: 2%; top: 46%; transform: rotate(-6deg);
+  }
+  .note svg { display: block; margin: 6px 0 0 40px; }
+  .moon {
+    position: absolute; right: 9%; top: 90px; width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff7e6, #f1dfbd 55%, #d9c49b);
+    box-shadow: 0 0 80px rgba(255,236,200,.35);
+    opacity: .9;
+  }
+  .hills { position: absolute; left: 0; right: 0; bottom: -2px; height: 140px; }
+
+  /* ---------- sections */
+  section { padding: 120px 0; }
+  .section-head { max-width: 760px; margin-bottom: 64px; }
+  .section-head h2 {
+    font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(40px, 5.6vw, 72px); line-height: 1; margin: 0 0 20px;
+  }
+  .section-head p { color: var(--grey-text); font-size: 20px; margin: 0; }
+  .kicker { font: 500 13px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 18px; display: block; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .card {
+    background: #fff; border-radius: 22px; padding: 30px 30px 32px;
+    box-shadow: 0 1px 0 var(--line), 0 14px 40px -24px rgba(22,19,16,.25);
+  }
+  .card .art { height: 150px; border-radius: 14px; margin-bottom: 26px; position: relative; overflow: hidden; }
+  .card h3 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1.05; margin: 0 0 12px; letter-spacing: .01em; }
+  .card p { margin: 0; color: var(--grey-text); font-size: 17px; }
+
+  .art-1 { background: linear-gradient(160deg, #233554, #101826); }
+  .art-2 { background: linear-gradient(160deg, #C8491A, #8f2f0d); }
+  .art-3 { background: linear-gradient(160deg, #2c5e43, #173323); }
+  .art-4 { background: linear-gradient(160deg, #3a3550, #1b1828); }
+  .art-5 { background: linear-gradient(160deg, #e9dcc5, #cdb995); }
+  .art-6 { background: linear-gradient(160deg, #6f8fb5, #3f5c80); }
+  .art .big {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: 'Anton', sans-serif; font-size: 64px; color: rgba(255,255,255,.92); text-transform: uppercase; letter-spacing: .02em;
+  }
+  .art-5 .big { color: var(--ink); }
+
+  /* ---------- try it strip */
+  .try { background: var(--paper-2); }
+  .try-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+  .try-item { padding: 26px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line); }
+  .try-item b { display: block; font: 500 13px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+  .try-item span { font-size: 17px; }
+
+  /* ---------- install */
+  .install { background: var(--ink); color: var(--paper); }
+  .install .section-head p { color: rgba(245,241,234,.7); }
+  .code {
+    position: relative; background: #0b0a09; border: 1px solid rgba(255,255,255,.08); border-radius: 18px;
+    padding: 28px 30px; font: 15px/1.7 'Geist Mono', monospace; color: #e8e2d6; overflow-x: auto; margin: 0 0 22px;
+  }
+  .code .t { color: #ff9a6b; } .code .a { color: #9cc2ff; } .code .s { color: #b9e28f; } .code .c { color: #7d766a; }
+  .copy { position: absolute; top: 16px; right: 16px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 48px 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; padding: 24px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; color: rgba(245,241,234,.85); }
+  .steps li::before { content: counter(s); display: block; font-family: 'Anton', sans-serif; font-size: 34px; color: var(--orange); margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 56px; font-size: 16px; }
+  th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; }
+  th { font: 500 12px/1 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,241,234,.55); }
+  td code { font-family: 'Geist Mono', monospace; font-size: 14px; color: #ffb08a; white-space: nowrap; }
+
+  footer { padding: 60px 0 120px; font-size: 15px; color: var(--grey-text); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  /* ---------- control dock (demo only) */
+  .dock {
+    position: fixed; right: 18px; bottom: 18px; z-index: 2147483600;
+    display: flex; gap: 6px; align-items: center; padding: 8px;
+    background: rgba(16,22,34,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 999px; color: #fff;
+    box-shadow: 0 14px 40px -12px rgba(0,0,0,.5);
+    font: 500 14px/1 'Geist', sans-serif;
+  }
+  .dock button {
+    border: 0; background: transparent; color: rgba(255,255,255,.6); cursor: pointer;
+    padding: 10px 14px; border-radius: 999px; font: inherit; transition: background .15s, color .15s;
+  }
+  .dock button:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .dock button[aria-pressed="true"] { color: var(--ink); background: #fff; }
+  .dock .sep { width: 1px; height: 22px; background: rgba(255,255,255,.15); margin: 0 4px; }
+  .dock .go { color: #fff; background: var(--orange); }
+  .dock .go:hover { background: #d65a2b; }
+
+  @media (max-width: 760px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    .note, .moon { display: none; }
+    .hero { padding: 110px 0 140px; }
+    .dock { left: 70px; right: 12px; bottom: 14px; overflow-x: auto; }
+    .dock button { padding: 9px 11px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Snow<span>drift</span></a>
+    <nav class="nav-links">
+      <a href="#what">What it does</a>
+      <a href="#install">Install</a>
+      <a class="btn btn-orange btn-small nav-cta" href="#install">Get the script</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">A holiday script for your website</span>
+      <h1>Let it snow on your <em>actual</em> website.</h1>
+      <p class="lede">Not just flakes floating in front of your page. This snow lands on your headlines, piles up on your buttons and flies off when you swipe it. One script tag. Works great in Webflow.</p>
+      <div class="hero-actions">
+        <a class="btn btn-orange" href="#install">Get the script</a>
+        <button class="btn btn-ghost" type="button" id="blizzard">Make it a blizzard</button>
+      </div>
+    </div>
+    <div class="note" aria-hidden="true">
+      go on, swipe it off
+      <svg width="70" height="60" viewBox="0 0 70 60" fill="none"><path d="M60 4C52 26 34 40 10 48" stroke="#C8491A" stroke-width="3" stroke-linecap="round"/><path d="M8 36l2 12 12-1" stroke="#C8491A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 90 C 240 40 420 60 620 85 S 1000 120 1180 70 S 1380 40 1440 60 V140 H0Z" fill="#1d2a40"/>
+      <path d="M0 110 C 300 80 520 120 760 110 S 1200 80 1440 105 V140 H0Z" fill="#F5F1EA"/>
+    </svg>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">What it does</span>
+        <h2>Snow that knows where your stuff is.</h2>
+        <p>Most holiday snow scripts just rain dots over your page. This one reads your layout. Every heading, button and image becomes a ledge the snow can land on.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="art art-1" data-snowdrift><div class="big">Lands</div></div>
+          <h3>It lands on your stuff</h3>
+          <p>Snow settles on the real top edge of each element. On headlines it sits on the actual letters, line by line.</p>
+        </article>
+        <article class="card">
+          <div class="art art-2" data-snowdrift><div class="big">Swipe</div></div>
+          <h3>Swipe it off</h3>
+          <p>Drag your mouse through a pile and the snow flies. Then it falls back down and lands somewhere else.</p>
+        </article>
+        <article class="card">
+          <div class="art art-3" data-snowdrift><div class="big">Click</div></div>
+          <h3>Click to shake it</h3>
+          <p>Click a snowy button and it shakes the snow off. The click still goes through, so your links keep working.</p>
+        </article>
+        <article class="card">
+          <div class="art art-4" data-snowdrift><div class="big">Lights</div></div>
+          <h3>Lights that swing</h3>
+          <p>A string of bulbs hangs across the top of the screen. Brush it with your cursor and it swings. Scroll and it bounces.</p>
+        </article>
+        <article class="card">
+          <div class="art art-6" data-snowdrift><div class="big">Frost</div></div>
+          <h3>Frost the glass</h3>
+          <p>The screen frosts over around the edges. Wipe it clear with your cursor. Wait a few seconds and it freezes back.</p>
+        </article>
+        <article class="card">
+          <div class="art art-5" data-snowdrift><div class="big">Jan 6</div></div>
+          <h3>Turns itself off</h3>
+          <p>Give it an end date and it switches off on its own. No January reminder to go dig a script out of your site.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="try">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Try this</span>
+        <h2>Five things to do right now.</h2>
+      </div>
+      <div class="try-row">
+        <div class="try-item"><b>01 · Wait</b><span>Give it a minute. Watch the piles grow on the headlines.</span></div>
+        <div class="try-item"><b>02 · Swipe</b><span>Drag your cursor fast through a pile.</span></div>
+        <div class="try-item"><b>03 · Click</b><span>Click a snowy button or card.</span></div>
+        <div class="try-item"><b>04 · Flick</b><span>Scroll hard. The snow shakes loose and the lights bounce.</span></div>
+        <div class="try-item"><b>05 · Frost</b><span>Turn on Frost in the dock below and wipe the glass.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Install</span>
+        <h2>One line. Paste it. Done.</h2>
+        <p>No library, no build step, no plugin. Just a script tag before the closing body tag.</p>
+      </div>
+<pre class="code" id="snippet"><button class="btn btn-orange btn-small copy" type="button" id="copy">Copy</button><span class="t">&lt;script</span> <span class="a">src</span>=<span class="s">"https://webodew.com/snowdrift/snowdrift-1.0.7.js"</span>
+        <span class="a">data-effects</span>=<span class="s">"snow lights"</span>
+        <span class="a">data-until</span>=<span class="s">"2027-01-06"</span>
+        <span class="a">data-snowman</span>=<span class="s">"true"</span>
+        <span class="a">data-sleigh</span>=<span class="s">"true"</span>
+        <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span></pre>
+      <ol class="steps">
+        <li>In Webflow, open Site settings and go to the Custom code tab.</li>
+        <li>Paste the line into Footer code. Pick your effects. Set your end date.</li>
+        <li>Save and publish. That's it. Your site is snowing.</li>
+      </ol>
+      <p>Want to pick your effects and copy a ready-made line? Use the picker at <a href="https://webodew.com/snow">webodew.com/snow</a>.</p>
+      <table>
+        <thead><tr><th>Attribute</th><th>What it does</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>data-effects</code></td><td>Any mix of <code>snow</code>, <code>lights</code>, <code>frost</code></td><td><code>snow lights</code></td></tr>
+          <tr><td><code>data-until</code></td><td>Switches itself off after this date (YYYY-MM-DD)</td><td>never</td></tr>
+          <tr><td><code>data-surfaces</code></td><td>CSS selector for what snow lands on</td><td><code>h1, h2, h3, button, .w-button, img, [data-snowdrift]</code></td></tr>
+          <tr><td><code>data-flakes</code></td><td>How much snow. 0.5 is gentle, 2 is a storm</td><td><code>1</code></td></tr>
+          <tr><td><code>data-max-pile</code></td><td>Tallest pile in pixels</td><td><code>22</code></td></tr>
+          <tr><td><code>data-ground</code></td><td>Snowbank along the bottom of the screen</td><td><code>true</code></td></tr>
+          <tr><td><code>data-wind</code></td><td>From -1 (blows left) to 1 (blows right)</td><td><code>0.2</code></td></tr>
+          <tr><td><code>data-snowman</code></td><td>A snowman rolls himself up out of the snowbank and waves at your cursor</td><td><code>false</code></td></tr>
+          <tr><td><code>data-sleigh</code></td><td>Santa's sleigh rides along the bottom as you scroll</td><td><code>false</code></td></tr>
+          <tr><td><code>data-toggle</code></td><td>Little snowflake button so visitors can turn it off</td><td><code>true</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Snowdrift is free and open source (MIT). Made by <a href="https://webodew.com">Webodew</a>. Code on <a href="https://github.com/catchmikey/snowdrift">GitHub</a>.</span>
+    <span>Add <code>data-snowdrift</code> to any element to give it snow.</span>
+  </div>
+</footer>
+
+<div class="dock" data-snowdrift-ignore role="toolbar" aria-label="Demo controls">
+  <button type="button" data-fx="snow">Snow</button>
+  <button type="button" data-fx="lights">Lights</button>
+  <button type="button" data-fx="frost">Frost</button>
+  <span class="sep"></span>
+  <button type="button" id="fill">Fill up</button>
+  <button type="button" id="clear">Clear</button>
+  <button type="button" class="go" id="storm">Blizzard</button>
+</div>
+
+<script src="snowdrift.js" data-effects="snow lights" data-snowman="true" data-snowman-after="0" data-snowman-again="8" data-sleigh="true" data-surfaces="h1, h2, h3, .btn, button, img, [data-snowdrift]"></script>
+<script>
+  (function () {
+    var sd = window.Snowdrift;
+    var fxButtons = document.querySelectorAll('[data-fx]');
+    function sync() {
+      var fx = sd.effects();
+      fxButtons.forEach(function (b) { b.setAttribute('aria-pressed', fx[b.dataset.fx] && sd.isRunning() ? 'true' : 'false'); });
+    }
+    fxButtons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var fx = sd.effects();
+        if (!sd.isRunning()) { Object.keys(fx).forEach(function (k) { fx[k] = false; }); sd.resume(); }
+        fx[b.dataset.fx] = !fx[b.dataset.fx];
+        sd.set({ effects: Object.keys(fx).filter(function (k) { return fx[k]; }).join(' ') });
+        sync();
+      });
+    });
+    function storm() { if (!sd.isRunning()) sd.resume(); sd.blizzard(10); sync(); }
+    document.getElementById('storm').addEventListener('click', storm);
+    document.getElementById('blizzard').addEventListener('click', storm);
+    document.getElementById('fill').addEventListener('click', function () { sd.fill(0.85); });
+    document.getElementById('clear').addEventListener('click', function () { sd.clear(); });
+    document.getElementById('copy').addEventListener('click', function (e) {
+      var text = document.getElementById('snippet').innerText.replace(/^Copy\s*/, '');
+      navigator.clipboard.writeText(text).then(function () {
+        e.target.textContent = 'Copied';
+        setTimeout(function () { e.target.textContent = 'Copy'; }, 1600);
+      });
+    });
+    document.addEventListener('click', function (e) { if (e.target.closest('.snowdrift-toggle')) setTimeout(sync, 0); });
+    sync();
+  })();
+</script>
+</body>
+</html>
